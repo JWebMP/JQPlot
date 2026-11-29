@@ -7,27 +7,21 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @version 1.0
  * @since 08 Aug 2015
  */
-public enum YAxisTypes
-{
+public enum YAxisTypes {
+    YAxis,
+    Y2Axis;
 
-	YAxis,
-	Y2Axis;
+    YAxisTypes() {}
 
-	YAxisTypes()
-	{
-
-	}
-
-	/**
-	 * Returns the name of the enumeration in lower case
-	 * <p>
-	 *
-	 * @return
-	 */
-	@JsonValue
-	@Override
-	public String toString()
-	{
-		return name().toLowerCase();
-	}
+    /**
+     * Returns the name of the enumeration in lower case
+     * <p>
+     *
+     * @return
+     */
+    @JsonValue
+    @Override
+    public String toString() {
+        return name().toLowerCase();
+    }
 }

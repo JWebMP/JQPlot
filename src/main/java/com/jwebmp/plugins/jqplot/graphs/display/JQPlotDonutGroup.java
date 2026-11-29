@@ -11,56 +11,45 @@ import java.util.List;
  * @author GedMarc
  * @since 05 Mar 2016
  */
-public class JQPlotDonutGroup
-		extends JavaScriptPart<JQPlotDonutGroup>
-{
+public class JQPlotDonutGroup extends JavaScriptPart<JQPlotDonutGroup> {
 
+    private List<List<JQPlotPieSlice>> donutGroup;
 
-	private List<List<JQPlotPieSlice>> donutGroup;
+    /**
+     * The donut group
+     */
+    public JQPlotDonutGroup() {
+        // Nothing Needed
+    }
 
-	/**
-	 * The donut group
-	 */
-	public JQPlotDonutGroup()
-	{
-		//Nothing Needed
-	}
+    /**
+     * Returns a specific donut group. Rendered as [] in
+     *
+     * @return
+     */
+    public List<List<JQPlotPieSlice>> getDonutGroup() {
+        if (donutGroup == null) {
+            donutGroup = new ArrayList<>();
+        }
+        return donutGroup;
+    }
 
-	/**
-	 * Returns a specific donut group. Rendered as [] in
-	 *
-	 * @return
-	 */
-	public List<List<JQPlotPieSlice>> getDonutGroup()
-	{
-		if (donutGroup == null)
-		{
-			donutGroup = new ArrayList<>();
-		}
-		return donutGroup;
-	}
+    /**
+     * Sets the specific donut group
+     *
+     * @param donutGroup
+     */
+    public void setDonutGroup(List<List<JQPlotPieSlice>> donutGroup) {
+        this.donutGroup = donutGroup;
+    }
 
-	/**
-	 * Sets the specific donut group
-	 *
-	 * @param donutGroup
-	 */
-	public void setDonutGroup(List<List<JQPlotPieSlice>> donutGroup)
-	{
-		this.donutGroup = donutGroup;
-	}
-
-	public List<JQPlotPieSlice> getDonutGroupSlices(int groupNumber)
-	{
-		if (donutGroup == null)
-		{
-			donutGroup = new ArrayList<>();
-			if (donutGroup.size() < groupNumber)
-			{
-				donutGroup.add(groupNumber, new ArrayList<>());
-			}
-		}
-		return donutGroup.get(groupNumber);
-	}
-
+    public List<JQPlotPieSlice> getDonutGroupSlices(int groupNumber) {
+        if (donutGroup == null) {
+            donutGroup = new ArrayList<>();
+            if (donutGroup.size() < groupNumber) {
+                donutGroup.add(groupNumber, new ArrayList<>());
+            }
+        }
+        return donutGroup.get(groupNumber);
+    }
 }

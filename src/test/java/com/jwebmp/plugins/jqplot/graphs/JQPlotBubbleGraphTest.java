@@ -5,18 +5,12 @@ import org.junit.jupiter.api.Test;
 /**
  * @author GedMarc
  */
-public class JQPlotBubbleGraphTest
-{
+public class JQPlotBubbleGraphTest {
 
-	public JQPlotBubbleGraphTest()
-	{
-	}
+    public JQPlotBubbleGraphTest() {}
 
-	@Test
-	public void testSomeMethod()
-	{
-		JQPlotBubbleGraph bubbleGraph = new JQPlotBubbleGraph();
-
-	}
-
+    @Test
+    public void testSomeMethod() {
+        JQPlotBubbleGraph bubbleGraph = new JQPlotBubbleGraph();
+    }
 }

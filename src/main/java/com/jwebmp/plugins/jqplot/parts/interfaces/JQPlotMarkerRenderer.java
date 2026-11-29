@@ -8,17 +8,14 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
  * @since 26 Feb 2016
  */
 @FunctionalInterface
-public interface JQPlotMarkerRenderer
-		extends JQPlotRenderer
-{
+public interface JQPlotMarkerRenderer extends JQPlotRenderer {
 
-	/**
-	 * Returns the marker renderer
-	 *
-	 * @return
-	 */
-	@JsonProperty("markerRenderer")
-	@JsonRawValue
-	String getMarkerRenderer();
-
+    /**
+     * Returns the marker renderer
+     *
+     * @return
+     */
+    @JsonProperty("markerRenderer")
+    @JsonRawValue
+    String getMarkerRenderer();
 }

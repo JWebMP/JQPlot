@@ -7,7 +7,6 @@ import com.jwebmp.plugins.jqplot.parts.interfaces.JQPlotAxisRenderer;
 import com.jwebmp.plugins.jqplot.parts.interfaces.JQPlotTickRenderer;
 import com.jwebmp.plugins.jqplot.references.JQPlotJavascriptReferencePool;
 
-
 /**
  * A plugin for a jqPlot to render an axis as a series of date values. This renderer has no options beyond those supplied by the Axis class. It supplies its own tick formatter, so
  * the
@@ -48,189 +47,173 @@ import com.jwebmp.plugins.jqplot.references.JQPlotJavascriptReferencePool;
  * @author GedMarc
  * @since 29 Feb 2016
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonIgnoreProperties(ignoreUnknown = true)
 @com.fasterxml.jackson.annotation.JsonInclude(com.fasterxml.jackson.annotation.JsonInclude.Include.NON_NULL)
-public class JQPlotAxisDateRendererOptions<J extends JQPlotAxisDateRendererOptions<J>>
-		extends JavaScriptPart<J>
-		implements JQPlotAxisRenderer
-{
+public class JQPlotAxisDateRendererOptions<J extends JQPlotAxisDateRendererOptions<J>> extends JavaScriptPart<J>
+        implements JQPlotAxisRenderer {
 
+    @JsonIgnore
+    private JQPlotGraph linkedGraph;
+    /**
+     * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
+     */
+    private JQPlotTickRenderer tickRenderer;
+    /**
+     * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
+     */
+    private Integer tickInset;
+    /**
+     * True to draw the axis baseline.
+     */
+    private Boolean drawBaseline;
+    /**
+     * width of the baseline in pixels.
+     */
+    private Integer baselineWidth;
+    /**
+     * CSS color spec for the baseline.
+     */
+    private String baselineColor;
 
-	@JsonIgnore
-	private JQPlotGraph linkedGraph;
-	/**
-	 * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
-	 */
-	private JQPlotTickRenderer tickRenderer;
-	/**
-	 * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
-	 */
-	private Integer tickInset;
-	/**
-	 * True to draw the axis baseline.
-	 */
-	private Boolean drawBaseline;
-	/**
-	 * width of the baseline in pixels.
-	 */
-	private Integer baselineWidth;
-	/**
-	 * CSS color spec for the baseline.
-	 */
-	private String baselineColor;
+    /**
+     * The Default Axis Label Renderer Options
+     *
+     * @param linkedGraph
+     */
+    public JQPlotAxisDateRendererOptions(JQPlotGraph linkedGraph) {
+        this.linkedGraph = linkedGraph;
+        linkedGraph.getJavascriptReferences().add(JQPlotJavascriptReferencePool.DateAxisRenderer.getReference());
+    }
 
-	/**
-	 * The Default Axis Label Renderer Options
-	 *
-	 * @param linkedGraph
-	 */
-	public JQPlotAxisDateRendererOptions(JQPlotGraph linkedGraph)
-	{
-		this.linkedGraph = linkedGraph;
-		linkedGraph.getJavascriptReferences()
-		           .add(JQPlotJavascriptReferencePool.DateAxisRenderer.getReference());
-	}
+    @JsonProperty("renderer")
+    @JsonRawValue
+    @JsonIgnore
+    @Override
+    public String getRenderer() {
+        return "$.jqplot.DateAxisRenderer";
+    }
 
-	@JsonProperty("renderer")
-	@JsonRawValue
-	@JsonIgnore
-	@Override
-	public String getRenderer()
-	{
-		return "$.jqplot.DateAxisRenderer";
-	}
+    /**
+     * Gets the linked graph
+     *
+     * @return
+     */
+    public JQPlotGraph getLinkedGraph() {
+        return linkedGraph;
+    }
 
-	/**
-	 * Gets the linked graph
-	 *
-	 * @return
-	 */
-	public JQPlotGraph getLinkedGraph()
-	{
-		return linkedGraph;
-	}
+    /**
+     * Sets the linked graph
+     *
+     * @param linkedGraph
+     */
+    @SuppressWarnings("unchecked")
+    public J setLinkedGraph(JQPlotGraph linkedGraph) {
+        this.linkedGraph = linkedGraph;
+        return (J) this;
+    }
 
-	/**
-	 * Sets the linked graph
-	 *
-	 * @param linkedGraph
-	 */
-	@SuppressWarnings("unchecked")
-	public J setLinkedGraph(JQPlotGraph linkedGraph)
-	{
-		this.linkedGraph = linkedGraph;
-		return (J) this;
-	}
+    /**
+     * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
+     *
+     * @return
+     */
+    public JQPlotTickRenderer getTickRenderer() {
+        return tickRenderer;
+    }
 
-	/**
-	 * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
-	 *
-	 * @return
-	 */
-	public JQPlotTickRenderer getTickRenderer()
-	{
-		return tickRenderer;
-	}
+    /**
+     * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
+     *
+     * @param tickRenderer
+     */
+    @SuppressWarnings("unchecked")
+    public J setTickRenderer(JQPlotTickRenderer tickRenderer) {
+        this.tickRenderer = tickRenderer;
+        return (J) this;
+    }
 
-	/**
-	 * A class of a rendering engine for creating the ticks labels displayed on the plot, See $.jqplot.AxisTickRenderer.
-	 *
-	 * @param tickRenderer
-	 */
-	@SuppressWarnings("unchecked")
-	public J setTickRenderer(JQPlotTickRenderer tickRenderer)
-	{
-		this.tickRenderer = tickRenderer;
-		return (J) this;
-	}
+    /**
+     * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
+     *
+     * @return
+     */
+    public Integer getTickInset() {
+        return tickInset;
+    }
 
-	/**
-	 * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
-	 *
-	 * @return
-	 */
-	public Integer getTickInset()
-	{
-		return tickInset;
-	}
+    /**
+     * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
+     *
+     * @param tickInset
+     */
+    @SuppressWarnings("unchecked")
+    public J setTickInset(Integer tickInset) {
+        this.tickInset = tickInset;
+        return (J) this;
+    }
 
-	/**
-	 * Controls the amount to inset the first and last ticks from the edges of the grid, in multiples of the tick interval.
-	 *
-	 * @param tickInset
-	 */
-	@SuppressWarnings("unchecked")
-	public J setTickInset(Integer tickInset)
-	{
-		this.tickInset = tickInset;
-		return (J) this;
-	}
+    /**
+     * True to draw the axis baseline.
+     *
+     * @return
+     */
+    public Boolean getDrawBaseline() {
+        return drawBaseline;
+    }
 
-	/**
-	 * True to draw the axis baseline.
-	 *
-	 * @return
-	 */
-	public Boolean getDrawBaseline()
-	{
-		return drawBaseline;
-	}
+    /**
+     * True to draw the axis baseline.
+     *
+     * @param drawBaseline
+     */
+    @SuppressWarnings("unchecked")
+    public J setDrawBaseline(Boolean drawBaseline) {
+        this.drawBaseline = drawBaseline;
+        return (J) this;
+    }
 
-	/**
-	 * True to draw the axis baseline.
-	 *
-	 * @param drawBaseline
-	 */
-	@SuppressWarnings("unchecked")
-	public J setDrawBaseline(Boolean drawBaseline)
-	{
-		this.drawBaseline = drawBaseline;
-		return (J) this;
-	}
+    /**
+     * width of the baseline in pixels.
+     *
+     * @return
+     */
+    public Integer getBaselineWidth() {
+        return baselineWidth;
+    }
 
-	/**
-	 * width of the baseline in pixels.
-	 *
-	 * @return
-	 */
-	public Integer getBaselineWidth()
-	{
-		return baselineWidth;
-	}
+    /**
+     * width of the baseline in pixels.
+     *
+     * @param baselineWidth
+     */
+    @SuppressWarnings("unchecked")
+    public J setBaselineWidth(Integer baselineWidth) {
+        this.baselineWidth = baselineWidth;
+        return (J) this;
+    }
 
-	/**
-	 * width of the baseline in pixels.
-	 *
-	 * @param baselineWidth
-	 */
-	@SuppressWarnings("unchecked")
-	public J setBaselineWidth(Integer baselineWidth)
-	{
-		this.baselineWidth = baselineWidth;
-		return (J) this;
-	}
+    /**
+     * CSS color spec for the baseline.
+     *
+     * @return
+     */
+    public String getBaselineColor() {
+        return baselineColor;
+    }
 
-	/**
-	 * CSS color spec for the baseline.
-	 *
-	 * @return
-	 */
-	public String getBaselineColor()
-	{
-		return baselineColor;
-	}
-
-	/**
-	 * CSS color spec for the baseline.
-	 *
-	 * @param baselineColor
-	 */
-	@SuppressWarnings("unchecked")
-	public J setBaselineColor(String baselineColor)
-	{
-		this.baselineColor = baselineColor;
-		return (J) this;
-	}
-
+    /**
+     * CSS color spec for the baseline.
+     *
+     * @param baselineColor
+     */
+    @SuppressWarnings("unchecked")
+    public J setBaselineColor(String baselineColor) {
+        this.baselineColor = baselineColor;
+        return (J) this;
+    }
 }

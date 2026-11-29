@@ -9,10 +9,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
  * @since 26 Feb 2016
  */
 @FunctionalInterface
-public interface JQPlotRendererDefault
-		extends JQPlotRenderer
-{
+public interface JQPlotRendererDefault extends JQPlotRenderer {
 
-	@JsonIgnore
-	String getRenderer();
+    @JsonIgnore
+    String getRenderer();
 }

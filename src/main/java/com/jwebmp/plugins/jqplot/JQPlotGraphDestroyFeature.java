@@ -13,71 +13,62 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * @since 2014/07/08
  */
 public class JQPlotGraphDestroyFeature
-		extends Feature<JQPlotGraphDestroyFeature, JavaScriptPart<?>, JQPlotGraphDestroyFeature>
-{
-	/**
-	 * The graph this feature is linked to
-	 */
-	private JQPlotGraph graph;
-	
-	public JQPlotGraphDestroyFeature(JQPlotGraph forGraph)
-	{
-		super("JWGraphFeature");
-		setComponent(forGraph);
-		graph = forGraph;
-	}
-	
-	public String getVariableName()
-	{
-		return graph.getID();
-	}
-	
-	@Override
-	public int hashCode()
-	{
-		return super.hashCode();
-	}
-	
-	@Override
-	public boolean equals(Object o)
-	{
-		return super.equals(o);
-	}
-	
-	@Override
-	public void assignFunctionsToComponent()
-	{
-		addQuery("if(!jw.jqplots){jw.jqplots={};}" +
-		         "if(jw.jqplots." + graph.getID() + " !== null){" +
-		         "if (jw.jqplots." + graph.getID() + ".data(\"jqplot\") !== null) {" +
-		         //     "alert('destroying jqplot');" +
-		         "try{jw.jqplots." + graph.getID() + ".data(\"jqplot\").destroy();" +
-		         "}catch(err){}" +
-		         "finally{" +
-		         "jw.jqplots." + graph.getID() + " = null;" +
-		         "}" +
-		         "   }" +
-		         "}"
-		);
-	}
-	
-	/**
-	 * Gets the graph with this feature
-	 *
-	 * @return
-	 */
-	public JQPlotGraph getGraph()
-	{
-		return graph;
-	}
-	
-	/**
-	 * Sets the graph for this feature
-	 *
-	 * @param graph
-	 */
-	public void setGraph(JQPlotGraph graph)
-	{
-		this.graph = graph;
-	}
+        extends Feature<JQPlotGraphDestroyFeature, JavaScriptPart<?>, JQPlotGraphDestroyFeature> {
+    /**
+     * The graph this feature is linked to
+     */
+    private JQPlotGraph graph;
+
+    public JQPlotGraphDestroyFeature(JQPlotGraph forGraph) {
+        super("JWGraphFeature");
+        setComponent(forGraph);
+        graph = forGraph;
+    }
+
+    public String getVariableName() {
+        return graph.getID();
+    }
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return super.equals(o);
+    }
+
+    @Override
+    public void assignFunctionsToComponent() {
+        addQuery("if(!jw.jqplots){jw.jqplots={};}" + "if(jw.jqplots."
+                + graph.getID() + " !== null){" + "if (jw.jqplots."
+                + graph.getID() + ".data(\"jqplot\") !== null) {" +
+                //     "alert('destroying jqplot');" +
+                "try{jw.jqplots."
+                + graph.getID() + ".data(\"jqplot\").destroy();" + "}catch(err){}"
+                + "finally{"
+                + "jw.jqplots."
+                + graph.getID() + " = null;" + "}"
+                + "   }"
+                + "}");
+    }
+
+    /**
+     * Gets the graph with this feature
+     *
+     * @return
+     */
+    public JQPlotGraph getGraph() {
+        return graph;
+    }
+
+    /**
+     * Sets the graph for this feature
+     *
+     * @param graph
+     */
+    public void setGraph(JQPlotGraph graph) {
+        this.graph = graph;
+    }
 }

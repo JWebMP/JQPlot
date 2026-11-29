@@ -7,8 +7,4 @@ import com.jwebmp.core.base.servlets.interfaces.IFeature;
  *
  * @author mmagon
  */
-public interface JQPlotGraphFeatures
-		extends IFeature
-{
-
-}
+public interface JQPlotGraphFeatures extends IFeature {}
