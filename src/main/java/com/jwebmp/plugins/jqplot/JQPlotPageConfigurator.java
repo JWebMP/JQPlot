@@ -33,8 +33,8 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginModuleName = "com.jwebmp.plugins.jqplot",
         pluginStatus = PluginStatus.Released)
 @TsDependency(value = "jqplot", version = "^1.0.9")
-@NgScript("node_modules/jqplot/jqplot.js")
-@NgStyleSheet("node_modules/jqplot/jqplot.css")
+@NgScript("node_modules/jqplot/jquery.jqplot.min.js")
+@NgStyleSheet("node_modules/jqplot/jquery.jqplot.min.css")
 public class JQPlotPageConfigurator implements IPageConfigurator<JQPlotPageConfigurator> {
     @Override
     public IPage<?> configure(IPage<?> page) {

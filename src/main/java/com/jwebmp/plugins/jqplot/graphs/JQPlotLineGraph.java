@@ -5,6 +5,8 @@ import com.jwebmp.plugins.jqplot.JQPlotGraph;
 import com.jwebmp.plugins.jqplot.graphs.display.JQPlotLine;
 import com.jwebmp.plugins.jqplot.options.JQPlotOptions;
 
+import java.io.Serializable;
+import java.util.Arrays;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,8 +42,7 @@ public class JQPlotLineGraph<J extends JQPlotLineGraph<J>> extends JQPlotGraph<J
      * 		An array of x,y values continual
      */
     public void addLine(double... xyValues) {
-        JQPlotLine newLine = new JQPlotLine(JQPlotLine.buildFromArray(xyValues));
-        getPlotLines().add(newLine);
+        addLine(Arrays.stream(xyValues).boxed().toArray(Double[]::new));
     }
 
     /**
@@ -63,8 +64,8 @@ public class JQPlotLineGraph<J extends JQPlotLineGraph<J>> extends JQPlotGraph<J
      * 		An array of x,y values continual
      */
     public void addLine(Object[] xyValues) {
-        JQPlotLine newLine = new JQPlotLine(JQPlotLine.buildFromArray(xyValues));
-        getPlotLines().add(newLine);
+        Serializable[] coordinates = Arrays.copyOf(xyValues, xyValues.length, Serializable[].class);
+        getPlotLines().add(new JQPlotLine(JQPlotLine.buildFromArray(coordinates)));
     }
 
     /**
@@ -94,9 +95,9 @@ public class JQPlotLineGraph<J extends JQPlotLineGraph<J>> extends JQPlotGraph<J
         StringBuilder sb = new StringBuilder();
         sb.append("[");
         for (JQPlotLine plotLine : getPlotLines()) {
-            sb.append(plotLine).append(STRING_COMMNA);
+            if (sb.length() > 1) sb.append(STRING_COMMNA);
+            sb.append(plotLine);
         }
-        sb = sb.deleteCharAt(sb.lastIndexOf(STRING_COMMNA));
         sb.append("]");
         return sb;
     }
