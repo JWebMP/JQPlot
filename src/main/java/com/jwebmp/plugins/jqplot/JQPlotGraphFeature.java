@@ -80,10 +80,10 @@ public class JQPlotGraphFeature extends Feature<JQPlotGraphFeature, JavaScriptPa
         sb.append(");").append(getNewLine());
         addQuery(sb.toString());
 
+        // $.jqplot() returns the plot object itself, which has a replot() method; it has no jQuery-style data() accessor
         addQuery("$(window).resize(function() {" + "if (jw.jqplots."
-                + getVariableName() + ".data(\"jqplot\"))" + "jw.jqplots."
-                + getVariableName() + ".data(\"jqplot\").replot();" +
-                //	sb.toString() +
+                + getVariableName() + " && jw.jqplots." + getVariableName() + ".replot)" + "jw.jqplots."
+                + getVariableName() + ".replot();" +
                 "});");
     }
 

@@ -31,6 +31,10 @@
         </dependency>
         <dependency>
             <groupId>com.jwebmp.plugins</groupId>
+            <artifactId>jquery</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.jwebmp.plugins</groupId>
             <artifactId>typescript-client</artifactId>
         </dependency>
         <dependency>

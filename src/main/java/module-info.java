@@ -13,6 +13,7 @@ module com.jwebmp.plugins.jqplot {
     exports com.jwebmp.plugins.jqplot.graphs.display;
 
     requires com.jwebmp.core;
+    requires com.jwebmp.plugins.jquery;
     requires com.jwebmp.core.base.angular.client;
     requires com.google.common;
     requires com.guicedee.guicedinjection;
