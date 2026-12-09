@@ -11,7 +11,6 @@ module com.jwebmp.plugins.jqplot {
     exports com.jwebmp.plugins.jqplot.options.title;
     exports com.jwebmp.plugins.jqplot.graphs;
     exports com.jwebmp.plugins.jqplot.graphs.display;
-    exports com.jwebmp.plugins.jqplot.references;
 
     requires com.jwebmp.core;
     requires com.jwebmp.core.base.angular.client;

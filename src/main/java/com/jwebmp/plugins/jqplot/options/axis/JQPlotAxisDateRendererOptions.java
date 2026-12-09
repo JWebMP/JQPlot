@@ -5,7 +5,6 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.plugins.jqplot.JQPlotGraph;
 import com.jwebmp.plugins.jqplot.parts.interfaces.JQPlotAxisRenderer;
 import com.jwebmp.plugins.jqplot.parts.interfaces.JQPlotTickRenderer;
-import com.jwebmp.plugins.jqplot.references.JQPlotJavascriptReferencePool;
 
 /**
  * A plugin for a jqPlot to render an axis as a series of date values. This renderer has no options beyond those supplied by the Axis class. It supplies its own tick formatter, so
@@ -86,7 +85,6 @@ public class JQPlotAxisDateRendererOptions<J extends JQPlotAxisDateRendererOptio
      */
     public JQPlotAxisDateRendererOptions(JQPlotGraph linkedGraph) {
         this.linkedGraph = linkedGraph;
-        linkedGraph.getJavascriptReferences().add(JQPlotJavascriptReferencePool.DateAxisRenderer.getReference());
     }
 
     @JsonProperty("renderer")
