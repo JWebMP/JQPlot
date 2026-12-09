@@ -37,7 +37,7 @@ public class JQPlotLegendRendererOptions<J extends JQPlotLegendRendererOptions<J
     @JsonIgnore
     @Override
     public String getRenderer() {
-        return "$.jqplot.DateAxisRenderer";
+        return "$.jqplot.TableLegendRenderer";
     }
 
     /**

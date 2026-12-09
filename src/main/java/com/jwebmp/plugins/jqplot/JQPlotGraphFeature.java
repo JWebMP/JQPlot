@@ -46,6 +46,17 @@ public class JQPlotGraphFeature extends Feature<JQPlotGraphFeature, JavaScriptPa
         return super.equals(o);
     }
 
+    /**
+     * Adding a feature to a component renders it once, before the caller has set the ID, the data or any options. The
+     * script is therefore rebuilt from the current state of the graph every time it is rendered.
+     */
+    @Override
+    public StringBuilder renderJavascript() {
+        getQueries().clear();
+        setRenderAfterLoad(false);
+        return super.renderJavascript();
+    }
+
     @Override
     public void assignFunctionsToComponent() {
         getGraph().addVariable(getVariableName());

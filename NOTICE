@@ -7,4 +7,4 @@ This plugin declares the following third-party libraries as npm dependencies. Th
 downloaded by the application build and are not redistributed in this artifact; each remains
 under its own licence.
 
-  jqplot - ISC - https://www.npmjs.com/package/jqplot
+  updated-jqplot - MIT OR GPL-2.0, used under MIT - https://www.npmjs.com/package/updated-jqplot

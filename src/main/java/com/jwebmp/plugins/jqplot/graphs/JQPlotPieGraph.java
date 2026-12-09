@@ -81,7 +81,10 @@ public class JQPlotPieGraph<J extends JQPlotPieGraph<J>> extends JQPlotGraph<JQP
         for (JQPlotPieSlice plotLine : getPlotSlices()) {
             sb.append(plotLine).append(STRING_COMMNA);
         }
-        sb.deleteCharAt(sb.lastIndexOf(STRING_COMMNA));
+        if (!getPlotSlices().isEmpty()) {
+            // the feature renders once when the graph is constructed, before any slice exists
+            sb.deleteCharAt(sb.lastIndexOf(STRING_COMMNA));
+        }
         sb.append("]]");
         return sb;
     }

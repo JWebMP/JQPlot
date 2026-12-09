@@ -49,7 +49,7 @@ public class JQPlotLegendRendererPieOptions<J extends JQPlotLegendRendererPieOpt
     @JsonRawValue
     @JsonIgnore
     public String getRenderer() {
-        return "$.jqplot.PieRenderer";
+        return "$.jqplot.PieLegendRenderer";
     }
 
     /**
